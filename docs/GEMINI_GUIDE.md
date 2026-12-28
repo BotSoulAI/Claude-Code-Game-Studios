@@ -9,22 +9,23 @@ Exact repository inventory (verified at `framework.version: 1.3.0`):
 | Component | Path | Count | How to Use in Gemini CLI |
 |-----------|------|-------|--------------------------|
 | **Master Context** | `GEMINI.md` | 1 | Loaded automatically via `.gemini/settings.json` when you launch `gemini` from the repo root. |
-| **Slash Commands** | `.gemini/commands/*.toml` | 12 | Pre-wired core entry workflows (`/start`, `/prototype`, `/brainstorm`, `/next-step`, `/design-system`, `/setup-engine`, `/project-stage-detect`, `/create-stories`, `/dev-story`, `/story-done`, `/code-review`, `/design-review`). |
+| **Slash Commands** | `.gemini/commands/*.toml` | **75** | **All 75 primary workflow skills** (12 hand-polished core entry commands + 63 generated commands, including all 9 `team-*` orchestrators). The 3 legacy aliases (`/help`, `/settings`, `/changelog`) are skipped cleanly by default. |
+| **Sync Script** | `scripts/sync-gemini-commands.py` | 1 | Dependency-free Python 3.11+ script (stdlib only) that regenerates/validates `.gemini/commands/*.toml` from `.claude/skills/*/SKILL.md` while preserving hand-crafted overrides. |
 | **Agent Definitions** | `.claude/agents/*.md` | 49 | Reference any role in chat (e.g., *"Act as `@.claude/agents/game-designer.md` and review my core loop"*). Includes 30 `inherit`, 16 `sonnet`, and 3 `opus` tier hints in upstream frontmatter. |
-| **Workflow Skills** | `.claude/skills/*/SKILL.md` | 75 primary + 3 aliases (78 dirs) | For skills not yet wrapped in `.gemini/commands/`, invoke them directly by reading the skill spec (e.g., *"Follow `.claude/skills/balance-check/SKILL.md` for my combat economy"*). Legacy aliases: `/help` -> `/next-step`, `/settings` -> `/project-settings`, `/changelog` -> `/write-changelog`. |
+| **Workflow Skills** | `.claude/skills/*/SKILL.md` | 75 primary + 3 aliases (78 dirs) | Every primary skill now has a matching `/skill-name` TOML command in `.gemini/commands/`. Legacy aliases: `/help` -> `/next-step`, `/settings` -> `/project-settings`, `/changelog` -> `/write-changelog`. |
 | **Templates** | `.claude/docs/templates/` | 62 studio/game templates + `SKILL-CONTRACT-TEMPLATE.md` (63 direct files; 74 total with `guidance/` and `one-shot-lean/`) | Point Gemini CLI at the template when drafting docs (e.g., `game-brief.md`, `game-design-document.md`, `story.md`, `architecture-decision-record.md`). |
-| **Path-Scoped Rules** | `.claude/rules/*.md` | 14 | Read automatically when instructed by `GEMINI.md` or explicitly referenced before editing matching paths (see the mapping table in `GEMINI.md`). |
+| **Path-Scoped Rules** | `.claude/rules/*.md` | 14 | Read when instructed by `GEMINI.md` or explicitly referenced before editing matching paths (see the mapping table in `GEMINI.md`). |
 | **Helper Scripts** | `.claude/scripts/*` | 54 | Usable directly from shell (e.g., `bash .claude/scripts/project-state.sh`). They emit observations, never verdicts. |
 | **Upstream Hooks** | `.claude/hooks/*.sh` | 18 | Claude Code lifecycle hooks — preserved untouched for upstream sync, not auto-executed by Gemini CLI. |
 
 ## Quick Start
 
-1. **Install prerequisites**: Git, [Gemini CLI](https://github.com/google-gemini/gemini-cli), Python 3, Bash (Git Bash on Windows), and optionally Chrome/Edge/Chromium + Node.js for browser prototypes and web builds.
+1. **Install prerequisites**: Git, [Gemini CLI](https://github.com/google-gemini/gemini-cli), Python 3.11+ (for `tomllib` command validation and reading `project.yaml`), Bash (Git Bash on Windows), and optionally Chrome/Edge/Chromium + Node.js for browser prototypes and web builds.
 2. **Launch Gemini CLI from the repository root** (the folder containing `GEMINI.md` and `project.yaml`):
    ```bash
    gemini
    ```
-3. **Run a core slash command**:
+3. **Run any of the 75 slash commands**, starting with the core entry points:
    - `/prototype a cozy fishing game where rare fish only bite at dusk`
    - `/start` — guided onboarding
    - `/next-step` — identify the single best next step
@@ -32,7 +33,27 @@ Exact repository inventory (verified at `framework.version: 1.3.0`):
    - `/setup-engine godot` — configure Web, Godot 4, Unity, or Unreal Engine 5
    - `/project-stage-detect` — analyze an existing codebase
 
-## Available Gemini CLI Slash Commands
+## Syncing Commands After Upstream Updates
+
+Whenever you pull new or updated skills from upstream `Donchitos/Claude-Code-Game-Studios`:
+
+```bash
+# Preview changes without writing files
+python3 scripts/sync-gemini-commands.py --dry-run
+
+# Regenerate auto-generated commands and validate all TOML files with tomllib
+python3 scripts/sync-gemini-commands.py
+
+# Validate existing .gemini/commands/*.toml without modifying anything
+python3 scripts/sync-gemini-commands.py --validate-only
+```
+
+By default, the script:
+- **Skips the 3 legacy aliases** (`help`, `settings`, `changelog`) — pass `--include-aliases` if you want TOML wrappers for them too.
+- **Preserves hand-crafted commands** (any `.toml` file lacking the `# auto-generated by scripts/sync-gemini-commands.py` header, including the 12 core commands) — pass `--force` only if you want to overwrite them.
+- **Verifies every reference** against `.claude/agents/*.md`, `.claude/docs/templates/*`, and `.claude/rules/*.md` on disk before writing.
+
+## Core Hand-Polished Commands (12)
 
 | Command | Purpose | Upstream Skill |
 |---------|---------|----------------|
@@ -49,6 +70,8 @@ Exact repository inventory (verified at `framework.version: 1.3.0`):
 | `/code-review` | Architectural & coding-standards review | `.claude/skills/code-review/SKILL.md` |
 | `/design-review` | Design document review | `.claude/skills/design-review/SKILL.md` |
 
+The remaining **63 generated commands** cover design, art/assets, UX, architecture, epics/sprints, reviews/analysis, QA/testing, production, release, localization, and all 9 `team-*` multi-role orchestrators (`team-audio`, `team-combat`, `team-level`, `team-live-ops`, `team-narrative`, `team-polish`, `team-qa`, `team-release`, `team-ui`).
+
 ## What Does NOT Map 1:1 from Claude Code
 
 Because Gemini CLI and Claude Code have different runtime architectures, keep these real differences in mind:
@@ -64,4 +87,4 @@ Because Gemini CLI and Claude Code have different runtime architectures, keep th
 5. **Claude-Specific Deny Rules & Secret Protection**:
    Instead of `.claude/settings.json` `permissions.deny` rules, this repo adds `.geminiignore` (blocking `.env*`, keys, certificates, `*.uasset`, `*.umap`, and local overrides) with `respectGeminiIgnore: true` and `respectGitIgnore: true` in `.gemini/settings.json`.
 6. **Subagent Spawning**:
-   Upstream `team-*` skills spawn parallel Claude Code subagents via the `Agent` tool. In Gemini CLI, run those workflows sequentially by adopting each agent role file in `.claude/agents/` one step at a time (or across separate Gemini CLI sessions).
+   Upstream `team-*` skills spawn parallel Claude Code subagents via the `Agent` tool. In Gemini CLI, the generated `/team-*` commands instruct the assistant to adopt each specialist perspective from `.claude/agents/` sequentially (or run across separate Gemini CLI sessions).
