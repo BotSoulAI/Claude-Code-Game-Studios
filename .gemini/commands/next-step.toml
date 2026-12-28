@@ -1,0 +1,9 @@
+description = "Inspect current project state and name the single best next step."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml`, and `.claude/skills/next-step/SKILL.md`. Optionally run `bash .claude/scripts/project-state.sh` (observations only, never verdicts). Name the one most useful next step based on the user's current stage and context.
+
+Referenced workflow spec: `.claude/skills/next-step/SKILL.md`
+
+User arguments: {{args}}
+"""

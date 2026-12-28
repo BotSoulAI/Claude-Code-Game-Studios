@@ -1,0 +1,9 @@
+description = "Implement a single story in code with tests following its design docs and ADRs."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml`, `.claude/skills/dev-story/SKILL.md`, and the matching `.claude/rules/*.md` file(s) for the paths being touched (e.g., `gameplay-code.md`, `ui-code.md`, `test-standards.md`). Verify the engine-specific code/test root before writing code, apply the relevant specialist role from `.claude/agents/`, and include verification/test evidence.
+
+Referenced workflow spec: `.claude/skills/dev-story/SKILL.md`
+
+User arguments: {{args}}
+"""

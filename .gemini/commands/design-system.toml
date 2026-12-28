@@ -1,0 +1,9 @@
+description = "Author a section-by-section Game Design Document (GDD) for a single system."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml`, `.claude/docs/workflow-modes.md`, `.claude/rules/design-docs.md`, `.claude/skills/design-system/SKILL.md`, and `.claude/docs/templates/game-design-document.md`. Resolve the active workflow tier (`minimal`, `standard`, or `full`) before drafting sections, and ask before writing to `design/gdd/<system>.md`.
+
+Referenced workflow spec: `.claude/skills/design-system/SKILL.md`
+
+User arguments: {{args}}
+"""

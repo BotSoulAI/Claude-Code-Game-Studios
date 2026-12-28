@@ -1,0 +1,9 @@
+description = "Run an architectural and quality review of code against coding standards, SOLID, testability, and performance."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml`, `.claude/skills/code-review/SKILL.md`, `.claude/docs/coding-standards.md`, and the matching `.claude/rules/*.md` files for the reviewed paths. Review using the `lead-programmer` / `technical-director` perspectives (`.claude/agents/`) and report concrete findings with severity and file locations.
+
+Referenced workflow spec: `.claude/skills/code-review/SKILL.md`
+
+User arguments: {{args}}
+"""
