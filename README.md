@@ -86,6 +86,7 @@ clutter, not evidence.
 ## Table of Contents
 
 - [Getting Started](#getting-started)
+- [Using with Gemini CLI](#using-with-gemini-cli)
 - [Engines](#engines)
 - [Configuration](#configuration)
 - [Upgrading](#upgrading)
@@ -139,6 +140,18 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
    - `/brainstorm` — explore game ideas from scratch
    - `/setup-engine godot 4.7` — configure an engine if you already know you want one
    - `/project-stage-detect` — analyze an existing project
+
+### Using with Gemini CLI
+
+This fork also supports **Gemini CLI** out of the box without modifying the original `.claude/` files:
+
+```bash
+gemini
+```
+
+Open Gemini CLI in the repository root (the folder containing `GEMINI.md` and `.gemini/settings.json`) and invoke any of the 12 pre-wired entry commands — such as `/start`, `/prototype`, `/brainstorm`, `/next-step`, `/design-system`, `/setup-engine`, `/project-stage-detect`, `/create-stories`, `/dev-story`, `/story-done`, `/code-review`, or `/design-review`.
+
+See **[`GEMINI.md`](GEMINI.md)** for the adapted studio context and **[`docs/GEMINI_GUIDE.md`](docs/GEMINI_GUIDE.md)** for how to use all 49 agent definitions, 75 primary workflow skills (+ 3 aliases), 62 studio/game templates, and 14 path-scoped rule files (plus notes on Claude-only hooks and model-tier frontmatter).
 
 ## Engines
 
