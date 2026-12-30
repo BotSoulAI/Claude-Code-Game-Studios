@@ -1,0 +1,9 @@
+description = "Close a finished story by verifying acceptance criteria, checking deviations, and updating status."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml`, `.claude/skills/story-done/SKILL.md`, and `.claude/docs/coding-standards.md`. Verify each acceptance criterion and required test/visual evidence (including retained screenshots in `production/qa/evidence/` for UI/Visual stories) before marking the story done.
+
+Referenced workflow spec: `.claude/skills/story-done/SKILL.md`
+
+User arguments: {{args}}
+"""

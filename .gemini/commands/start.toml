@@ -1,0 +1,9 @@
+description = "Guided onboarding flow to pick the right game-dev workflow (prototype, brainstorm, design, or existing project)."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml` (if present), and `.claude/skills/start/SKILL.md`. Also consult `.claude/docs/templates/start-paths.md` as needed. Guide the user through the onboarding flow using Gemini-neutral terminology (Question -> Options -> Decision -> Draft -> Approval). Do not pre-seed the six rigor-fronted knobs in `project.yaml`.
+
+Referenced workflow spec: `.claude/skills/start/SKILL.md`
+
+User arguments: {{args}}
+"""

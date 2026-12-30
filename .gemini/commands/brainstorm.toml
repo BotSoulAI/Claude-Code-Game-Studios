@@ -1,0 +1,9 @@
+description = "Explore and choose a new game concept from scratch or a game jam idea."
+
+prompt = """
+Read `GEMINI.md`, `.claude/skills/brainstorm/SKILL.md`, and `.claude/docs/templates/game-concept.md`. Facilitate brainstorming using the `creative-director` and `game-designer` perspectives from `.claude/agents/` when helpful, and ask for approval before writing any concept doc.
+
+Referenced workflow spec: `.claude/skills/brainstorm/SKILL.md`
+
+User arguments: {{args}}
+"""

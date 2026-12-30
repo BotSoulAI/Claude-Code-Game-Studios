@@ -1,0 +1,9 @@
+description = "Choose and pin a game engine (Web, Godot 4, Unity, or Unreal Engine 5) and configure project.yaml."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml`, `.claude/skills/setup-engine/SKILL.md`, and `.claude/engines/engines.tsv`. Confirm the engine, version, code root, and test root with the user before updating `project.yaml` or `GEMINI.md` / `docs/engine-reference/<engine>/VERSION.md`.
+
+Referenced workflow spec: `.claude/skills/setup-engine/SKILL.md`
+
+User arguments: {{args}}
+"""

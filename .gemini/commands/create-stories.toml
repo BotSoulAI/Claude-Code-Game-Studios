@@ -1,0 +1,9 @@
+description = "Break an epic into implementable stories with testable acceptance criteria."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml`, `.claude/skills/create-stories/SKILL.md`, and `.claude/docs/templates/story.md`. Apply the `producer` perspective (`.claude/agents/producer.md`), check active workflow mode in `.claude/docs/workflow-modes.md`, and present draft stories for approval before writing.
+
+Referenced workflow spec: `.claude/skills/create-stories/SKILL.md`
+
+User arguments: {{args}}
+"""

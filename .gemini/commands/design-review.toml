@@ -1,0 +1,9 @@
+description = "Review a design document for completeness, internal consistency, implementability, and design standards."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml`, `.claude/docs/workflow-modes.md`, `.claude/rules/design-docs.md`, and `.claude/skills/design-review/SKILL.md`. Review using the `creative-director` / `game-designer` perspectives (`.claude/agents/`) against the active workflow tier requirements.
+
+Referenced workflow spec: `.claude/skills/design-review/SKILL.md`
+
+User arguments: {{args}}
+"""

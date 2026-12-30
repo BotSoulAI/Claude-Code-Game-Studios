@@ -1,0 +1,19 @@
+# Secrets & local environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.keystore
+credentials.json
+secrets.yaml
+secrets.json
+
+# Binary engine assets (never edit via AI)
+*.uasset
+*.umap
+
+# Local machine overrides & ephemeral logs
+project.local.yaml
+production/session-state/
+production/session-logs/

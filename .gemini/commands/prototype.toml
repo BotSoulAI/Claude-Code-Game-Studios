@@ -1,0 +1,9 @@
+description = "Ask a few targeted questions, draft design/game-brief.md, and build a playable browser prototype in prototypes/<name>/."
+
+prompt = """
+Read `GEMINI.md`, `.claude/skills/prototype/SKILL.md`, `.claude/docs/templates/game-brief.md`, and `.claude/rules/prototype-code.md`. Follow the Question -> Options -> Decision -> Draft -> Approval protocol, draft `design/game-brief.md` before building, build a playable browser game in `prototypes/<name>/`, and run the headless browser verification checklist from `GEMINI.md` (marking checks `not assessed` if no Chrome/Edge/Chromium binary is available).
+
+Referenced workflow spec: `.claude/skills/prototype/SKILL.md`
+
+User arguments: {{args}}
+"""
