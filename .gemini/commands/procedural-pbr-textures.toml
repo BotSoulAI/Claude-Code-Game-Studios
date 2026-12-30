@@ -1,0 +1,11 @@
+description = "Design or implement curve-driven procedural PBR textures (noise/ORM/height-to-normal, caching, bundle budgets) for H5/WebGL or game engines."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml` (if present), and `docs/studio-addons/procedural-pbr-textures.md`.
+Use the conceptual procedural-curve PBR approach (data-driven recipes, shared height field packed to ORM, startup synthesis + caching/baking trade-offs, H5/WebGL bundle budgets). Respect the MPL-2.0 attribution note — write original clean-room code only and do not copy external source repos.
+Follow the Question -> Options -> Decision -> Draft -> Approval protocol before creating or modifying project files.
+
+Referenced addon guide: `docs/studio-addons/procedural-pbr-textures.md`
+
+User arguments: {{args}}
+"""

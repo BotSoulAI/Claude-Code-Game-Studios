@@ -1,0 +1,11 @@
+description = "Design or build a stylized anime character in code using parameter tables, procedural geometry, curve-shader eyes, spring physics, and parametric gait."
+
+prompt = """
+Read `GEMINI.md`, `project.yaml` (if present), and `docs/studio-addons/anime-character-in-code.md`.
+Guide the user through measuring numeric ratios in head units (`H`), authoring a data-driven parameter table, building procedural body/hair/cloth shells, analytical curve-shader eyes, damped spring secondary motion, and parametric gait states (with Three.js / WebGL mappings when targeting the web). Write clean-room code only — do not copy external model files or reference images.
+Follow the Question -> Options -> Decision -> Draft -> Approval protocol before creating or modifying project files.
+
+Referenced addon guide: `docs/studio-addons/anime-character-in-code.md`
+
+User arguments: {{args}}
+"""
